@@ -1,5 +1,7 @@
 # JARVIS Starter Kit
 
+[![Checks](https://github.com/michaelxbento123/jarvis-starter-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/michaelxbento123/jarvis-starter-kit/actions/workflows/checks.yml)
+
 A personal AI assistant that runs a team of specialist agents on your own computer. You talk to the lead AI, JARVIS, by voice or by typing. JARVIS hands work to the right specialist, and anything that matters waits for your approval before it happens.
 
 This repository is a shareable copy of a system I designed, built and use every day. All of my personal data, accounts and keys have been removed. A setup wizard asks for your own details, and every agent and feature can be switched on or off.
@@ -61,6 +63,18 @@ You (voice / text / phone)
 
 Run setup again at any time to change your choices. Never share the `.env` file setup creates; it holds your keys.
 
+## Automatic checks
+
+Every change is tested automatically on fresh Mac and Windows machines (GitHub Actions). Each run:
+
+1. Answers the setup wizard's questions with sample answers and personalizes the code.
+2. Installs everything and checks every Python file compiles.
+3. Builds the dashboard.
+4. Starts the background service and checks it answers.
+5. On the Mac, opens the dashboard the way an iPhone would (Safari engine, iPhone screen size), checks it loads without errors or sideways scrolling, and saves a screenshot.
+
+The steps that need real accounts or keys (the AI brain, Gmail, voice) are left out, so these checks show the software installs and runs; the full setup experience is still tested by hand.
+
 ## Project layout
 
 | Folder | What's in it |
@@ -72,6 +86,7 @@ Run setup again at any time to change your choices. Never share the `.env` file 
 | `kit/` | Setup wizard, feature catalog and templates |
 | `scripts/` | Scheduled jobs and one-time setup helpers |
 | `voice_server/` | Optional local voice-cloning server |
+| `tests/` | The automatic setup, service and phone checks |
 
 ## Status
 

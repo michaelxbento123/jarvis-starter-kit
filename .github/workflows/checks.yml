@@ -1,0 +1,87 @@
+# Automatic checks on fresh Mac and Windows machines every time the code changes.
+# Each run: answers the setup questions with sample answers, installs everything, builds the dashboard,
+# starts the background service and checks it answers. On the Mac it also opens the dashboard the way an
+# iPhone would (Safari engine, iPhone screen) and saves a screenshot.
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kit:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            label: Mac + iPhone (Safari)
+            phone: true
+          - os: windows-latest
+            label: Windows
+            phone: false
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Setup wizard (sample answers)
+        run: python tests/ci_setup.py
+
+      - name: Install the Python parts
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Check every Python file compiles
+        run: python -m compileall -q shared bridge hermes-plugins scripts kit voice_server
+
+      - name: Build the dashboard
+        working-directory: ui
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Install the phone checker (Safari engine)
+        if: matrix.phone
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install webkit
+
+      - name: Start the service and check it answers
+        run: python tests/ci_check.py ${{ matrix.phone && '--phone' || '' }}
+
+      - name: Save the phone screenshot and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: |
+            logs/phone.png
+            logs/ci_bridge.log
+          if-no-files-found: ignore

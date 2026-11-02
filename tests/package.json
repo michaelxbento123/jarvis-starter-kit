@@ -1,0 +1,1 @@
+{ "name": "jarvis-checks", "private": true, "type": "module", "dependencies": { "playwright": "1.48.2" } }
