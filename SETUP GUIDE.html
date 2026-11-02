@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter Kit Setup Guide</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#e2e6ec; --accent:#1f6feb; --soft:#eef4ff; --warn:#8a5a00; --warnbg:#fff6e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f141a; --card:#161d26; --ink:#e6edf3; --muted:#9aa7b4; --line:#273140; --accent:#58a6ff; --soft:#13233a; --warn:#f2c46d; --warnbg:#2a2210; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p, li { color: var(--ink); }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  nav ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+  nav a, a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .os { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .os .card { margin: 0; }
+  .tag { display:inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: var(--soft); border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
+  .note { background: var(--warnbg); color: var(--warn); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: var(--soft); border-radius: 5px; padding: 1px 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 15px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  ol.steps > li { margin: 6px 0; }
+  @media (max-width: 640px) { .os { grid-template-columns: 1fr; } nav ol { columns: 1; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Your Personal AI Assistant - Setup Guide</h1>
+<p class="sub">A voice-controlled assistant that manages a team of AI agents for you. Pick the agents and features you want, add your own details, and leave out the rest. Works on Mac and Windows.</p>
+
+<nav><strong>Contents</strong>
+<ol>
+  <li><a href="#what">What you're installing</a></li>
+  <li><a href="#need">What you need</a></li>
+  <li><a href="#programs">Install 2 free programs</a></li>
+  <li><a href="#openai">Get your OpenAI key</a></li>
+  <li><a href="#setup">Run Setup</a></li>
+  <li><a href="#start">Start and stop</a></li>
+  <li><a href="#agents">Agents (features + your details)</a></li>
+  <li><a href="#connect">Connect your accounts</a></li>
+  <li><a href="#change">Change your choices later</a></li>
+  <li><a href="#differences">Mac vs Windows</a></li>
+  <li><a href="#safety">Built-in safety rules</a></li>
+  <li><a href="#help">If something goes wrong</a></li>
+</ol></nav>
+
+<h2 id="what">1. What you're installing</h2>
+<p>The assistant (called Jarvis unless you name it something else) is the manager you talk to. It answers you itself and hands work to a specialist agent only when the question is clearly that agent's job. Every agent can be turned on or off, and every feature inside an agent is a simple yes or no. Everything runs on your own computer; your keys and data stay there.</p>
+<div class="card">
+<strong>The pieces</strong>
+<ul>
+  <li><b>The brain</b> (Hermes, installed for you) - understands you and uses the tools.</li>
+  <li><b>The bridge</b> - voice, alerts, the schedule of jobs, and the dashboard's data.</li>
+  <li><b>The dashboard</b> - a window on your computer, and (optionally) on your phone.</li>
+</ul>
+</div>
+
+<h2 id="need">2. What you need</h2>
+<ul>
+  <li>A Mac (macOS 12 or newer) or a Windows 10/11 PC, with about 5 GB of free space.</li>
+  <li>Internet for the first setup (15 to 30 minutes, mostly waiting).</li>
+  <li>An OpenAI account with a payment method. You pay OpenAI only for what you use; light everyday use is usually a few dollars a month. You can set a monthly limit in your OpenAI account.</li>
+  <li>Optional, depending on which agents you turn on: a Gmail account, an iCloud calendar, Google Ads, a TikTok/YouTube page, a LinkedIn account, a Yahoo fantasy football team.</li>
+</ul>
+
+<h2 id="programs">3. Install 2 free programs (one time)</h2>
+<div class="os">
+<div class="card"><span class="tag">Mac</span>
+<ol class="steps">
+  <li>Go to <b>python.org/downloads</b>, download <b>Python 3.12</b> for macOS, open it and click through the installer.</li>
+  <li>Go to <b>nodejs.org</b>, download the <b>LTS</b> version for macOS, open it and click through the installer.</li>
+  <li>Optional: <b>libreoffice.org</b> (turns Word files into PDFs - needed for resume PDFs) and <b>tailscale.com</b> (to use the assistant on your phone).</li>
+</ol></div>
+<div class="card"><span class="tag">Windows</span>
+<ol class="steps">
+  <li>Go to <b>python.org/downloads</b>, download <b>Python 3.12</b> for Windows and open it. On the first screen, <b>tick "Add python.exe to PATH"</b>, then click Install Now.</li>
+  <li>Go to <b>nodejs.org</b>, download the <b>LTS</b> version for Windows and click through the installer (keep the default choices).</li>
+  <li>Optional: <b>libreoffice.org</b> (turns Word files into PDFs - needed for resume PDFs) and <b>tailscale.com</b> (to use the assistant on your phone).</li>
+</ol></div>
+</div>
+
+<h2 id="openai">4. Get your OpenAI key</h2>
+<ol class="steps">
+  <li>Go to <b>platform.openai.com</b> and sign in (or create an account).</li>
+  <li>Open <b>Settings, then Billing</b>, add a payment method, and set a monthly limit you're comfortable with.</li>
+  <li>Open <b>API keys</b>, click <b>Create new secret key</b>, and copy it. Keep it private - Setup will ask you to paste it.</li>
+</ol>
+
+<h2 id="setup">5. Run Setup</h2>
+<p>Put the kit folder somewhere you'll keep it (your Documents folder is a good choice). Don't move it after setup.</p>
+<div class="os">
+<div class="card"><span class="tag">Mac</span>
+<ol class="steps">
+  <li>Open the kit folder.</li>
+  <li>The first time only: <b>right-click "Setup (Mac).command"</b>, choose <b>Open</b>, then click <b>Open</b> again. (macOS asks this for files downloaded from the internet.)</li>
+  <li>A window opens with questions. Type your answer and press Return. Press Return on its own to keep the value shown in [brackets].</li>
+</ol></div>
+<div class="card"><span class="tag">Windows</span>
+<ol class="steps">
+  <li>Open the kit folder.</li>
+  <li>Double-click <b>"Setup (Windows).bat"</b>. If a blue "Windows protected your PC" box appears, click <b>More info</b>, then <b>Run anyway</b>.</li>
+  <li>A window opens with questions. Type your answer and press Enter. Press Enter on its own to keep the value shown in [brackets].</li>
+</ol></div>
+</div>
+<div class="card"><strong>What Setup asks</strong>
+<ol class="steps">
+  <li><b>About you:</b> your name, how the assistant should address you out loud, what to call the assistant, your time zone, and quiet hours (no spoken alerts during them).</li>
+  <li><b>Agents:</b> for each agent - turn it on? Then yes/no for each of its features, then your details for it (all optional; press Enter to skip). See <a href="#agents">Agents</a> below for what each one asks.</li>
+  <li><b>Keys:</b> your OpenAI key, plus any keys for the agents you turned on (skip what you don't have yet).</li>
+  <li><b>Install:</b> answer Yes the first time. It downloads everything (15 to 30 minutes) and sets up the assistant's schedule.</li>
+</ol></div>
+
+<h2 id="start">6. Start and stop</h2>
+<table>
+  <tr><th></th><th>Mac</th><th>Windows</th></tr>
+  <tr><td>Start</td><td>Double-click <b>Start (Mac).command</b> (first time: right-click, Open)</td><td>Double-click <b>Start (Windows).bat</b></td></tr>
+  <tr><td>Stop</td><td>Double-click <b>Stop (Mac).command</b></td><td>Double-click <b>Stop (Windows).bat</b></td></tr>
+  <tr><td>Restart after a change</td><td>Stop, then Start</td><td>Stop, then Start</td></tr>
+</table>
+<p>When it says "Your assistant is running", the dashboard window opens. Leave the small start window open while you use it. Talk by saying <b>"Hey Jarvis"</b> (the wake word stays "Hey Jarvis" even if you renamed the assistant) or type in the box at the bottom of the dashboard.</p>
+<div class="note">The scheduled jobs (briefings, searches, reports) only run while the assistant is running and the computer is awake.</div>
+
+<h2 id="agents">7. Agents - features and your details</h2>
+<p>Turn agents on or off and answer their questions in Setup. To add or change your details later, run Setup again (see <a href="#change">Change your choices later</a>). Examples below are made up.</p>
+
+<h3>The Assistant (manager) - always on</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Voice</td><td>Say "Hey Jarvis" and talk; it answers out loud with a free voice.</td></tr>
+<tr><td>Morning briefing</td><td>A short summary of your day every morning at 8:00 from every agent that's on.</td></tr>
+<tr><td>Phone app</td><td>Use the dashboard on your phone privately through Tailscale.</td></tr>
+<tr><td>Nightly code backup</td><td>Saves a backup of the code every night at 3:15am.</td></tr>
+<tr><td>Team calendar tasks</td><td>Put a task on a date for any agent and it runs that day.</td></tr></table>
+
+<h3>Coordinator (email + calendar)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Spoken alerts for urgent email</td><td>Tells you out loud when something urgent arrives (not during quiet hours).</td></tr>
+<tr><td>Hourly inbox tidy</td><td>Sorts your inbox into labels. Never deletes anything.</td></tr>
+<tr><td>Reply drafts</td><td>Writes replies in your voice. Nothing is sent until you tap Send and confirm.</td></tr>
+<tr><td>Calendar</td><td>Adds events when you ask, suggests events found in emails (you approve each), birthday reminders. Uses an iCloud calendar.</td></tr>
+<tr><td>Cheap game tickets (off by default)</td><td>Sports games in your city under your price limit.</td></tr>
+<tr><td>Text your assistant (Mac only, off by default)</td><td>Text it from an iPhone through a separate Apple ID.</td></tr></table>
+<p><b>Your details:</b> priority people (names or emails that always count as important, e.g. <i>Jordan Lee, boss@example.com</i>), your own website (order/problem emails get flagged), your area (local events, e.g. <i>Austin, Texas</i>), and - only for tickets - city, teams and the most you'd pay. <b>Connect:</b> Gmail and (for the calendar) iCloud - see <a href="#connect">Connect your accounts</a>.</p>
+
+<h3>Ads Strategist (Google Ads)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Daily numbers</td><td>Spend, sales and cost per sale every day.</td></tr>
+<tr><td>Recommendations</td><td>Finds wasted spend and reviews Google's suggestions honestly. You make every change.</td></tr>
+<tr><td>Weekly deep dive</td><td>A detailed report every Friday at 10am.</td></tr>
+<tr><td>Monthly owner reports (off by default)</td><td>A monthly report per business, for you to review.</td></tr></table>
+<p><b>Your details:</b> the business in your main account written as <i>Name - what it sells</i> (e.g. <i>Sunny Candles - hand-poured soy candles</i>), an optional second account, and the email for your reports. <b>Connect:</b> Google Ads keys (see below).</p>
+
+<h3>Social Media Manager (short videos)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Daily video drafts</td><td>New drafts every morning at 6:00. Nothing posts without your approval.</td></tr>
+<tr><td>Post approved videos on schedule</td><td>Approved videos go out at set times of day.</td></tr>
+<tr><td>Video stats</td><td>Tracks views and followers.</td></tr>
+<tr><td>Growth research</td><td>Ranks the best topics daily; growth report on Mondays.</td></tr></table>
+<p><b>Your details:</b> page name (e.g. <i>Quick Science Facts</i>), TikTok handle, monthly follower and view goals. <b>Keys:</b> Zernio (posting), YouTube Data API and Pexels (both free).</p>
+
+<h3>Real Estate Analyst</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Morning property hunt</td><td>Searches county tax rolls at 6:30am and adds finds to your lead tracker. <b>Florida counties only</b> for now.</td></tr>
+<tr><td>Lead checks</td><td>Re-ranks leads hourly; daily flood-zone and for-sale checks.</td></tr>
+<tr><td>Owner lookups (off by default)</td><td>Up to 3 owner contact lookups a day (paid skip-tracing key).</td></tr>
+<tr><td>Deal math</td><td>NOI, cap rate, DSCR and cash-on-cash for any property.</td></tr></table>
+<p><b>Your details:</b> Florida counties to search, in priority order (e.g. <i>Orange, Seminole</i>). Its default deal rules (property types, flood zone X, 8% cap rate, 1.25 DSCR) can be changed by telling it.</p>
+
+<h3>Stockbroker (practice money only)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Trading sessions</td><td>Looks for trades every 30 minutes while the US market is open - with fake money.</td></tr>
+<tr><td>Price watch</td><td>Checks stops and targets every minute (free, no AI).</td></tr>
+<tr><td>After-market study</td><td>Reviews the day at 4:30pm on weekdays.</td></tr>
+<tr><td>Book study</td><td>Reads trading books you add to its library folder.</td></tr></table>
+<p><b>Your details:</b> practice money to start and the amount added each month. No real money is ever connected.</p>
+
+<h3>Documenter</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Document tools</td><td>Convert, combine, split, fill and sign documents. Originals are never changed.</td></tr>
+<tr><td>Nightly journal</td><td>What the team did, every night at 11:55pm.</td></tr>
+<tr><td>Weekly summary</td><td>Sundays at 6:00pm.</td></tr></table>
+
+<h3>Career Agent (jobs)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Morning job search</td><td>Searches LinkedIn at 7:15am (read-only; you sign in yourself).</td></tr>
+<tr><td>Fit checks</td><td>Rates each job against your real resume: met, partly met, missing.</td></tr>
+<tr><td>Tailored resumes</td><td>A one-page copy of your resume per job - true facts only, your title never changed.</td></tr>
+<tr><td>Cover letters</td><td>An honest letter per job, checked claim by claim against your resume.</td></tr></table>
+<p><b>Your details:</b> your current job title exactly as on your resume (e.g. <i>Marketing Coordinator - Acme Corp</i>), jobs to search for, and where (e.g. <i>Remote, Austin, Texas</i>). <b>Also:</b> upload your resume as a Word file in the Career Agent's Documents window, then tell the assistant "that's my resume". It never applies for you.</p>
+
+<h3>Fantasy Football (advice only)</h3>
+<table><tr><th>Feature</th><th>What it does</th></tr>
+<tr><td>Weekly checks</td><td>Waivers Tuesday, free agents Wednesday, lineup Thursday, final check Sunday.</td></tr>
+<tr><td>Live scores on game days</td><td>Keeps your matchup fresh during games.</td></tr></table>
+<p><b>Your details:</b> your Yahoo league name and team name. <b>Connect:</b> on the agent's card, click "Connect Yahoo" and sign in yourself. It never makes moves.</p>
+
+<h2 id="connect">8. Connect your accounts</h2>
+<p>Do these after Setup, only for the agents you turned on. Each one opens a browser or asks in the window - you always sign in yourself, and the assistant never sees your passwords.</p>
+<h3>Gmail (Coordinator)</h3>
+<ol class="steps">
+  <li>Go to <b>console.cloud.google.com</b>, create a project, open <b>APIs &amp; Services, Library</b>, and enable the <b>Gmail API</b>.</li>
+  <li>Open <b>OAuth consent screen</b>, choose External, fill in the app name and your email, and add yourself as a test user.</li>
+  <li>Open <b>Credentials, Create credentials, OAuth client ID</b>, choose <b>Desktop app</b>, then download the JSON file. Put it in the kit folder.</li>
+  <li>Run Setup again and paste the file's full path when it asks for the Google OAuth file. At the end it offers to connect Gmail: answer Yes and sign in.</li>
+</ol>
+<h3>iCloud calendar (Coordinator)</h3>
+<ol class="steps">
+  <li>At <b>appleid.apple.com</b>, open <b>Sign-In and Security, App-Specific Passwords</b>, and create one.</li>
+  <li>Double-click <b>Connect Accounts</b> (Mac or Windows version) in the kit folder, choose <b>iCloud mail and calendar</b>, and paste the app-specific password when asked (it's hidden as you type).</li>
+</ol>
+<h3>Google Ads (Ads Strategist)</h3>
+<ol class="steps">
+  <li>In Google Ads, open <b>Tools, API Center</b> and request a developer token.</li>
+  <li>In the same Google Cloud project as Gmail, enable the <b>Google Ads API</b>.</li>
+  <li>Double-click <b>Connect Accounts</b>, choose <b>Google Ads</b>, sign in, and it saves the refresh token for you.</li>
+  <li>Run Setup again to fill in the developer token, client ID/secret (from the same OAuth file) and your account IDs.</li>
+</ol>
+<h3>LinkedIn (Career Agent), Yahoo (Fantasy Football), TikTok/YouTube (Social Media Manager)</h3>
+<p>Use the buttons on each agent's card in the dashboard ("Sign in to LinkedIn", "Connect Yahoo", "Connect YouTube"/"Connect TikTok"). A browser window opens; sign in the normal way and it closes by itself.</p>
+
+<h2 id="change">9. Change your choices later</h2>
+<ol class="steps">
+  <li>Stop the assistant.</li>
+  <li>Run Setup again. Every earlier answer is shown in [brackets] - press Enter to keep it, or type a new one. Turn agents or features on or off, and add or change your details.</li>
+  <li>When it asks "Install everything now?", answer <b>No</b> unless it's the first time or something failed.</li>
+  <li>Start the assistant again.</li>
+</ol>
+<p>Advanced: all your choices are in <code>kit/settings.json</code>. You can edit it in any text editor (keep the format), then restart. Every agent and feature is listed with its meaning in <code>kit/catalog.json</code>.</p>
+<div class="note">Setup fills your names into the code. If you edit the code yourself, keep a copy - running Setup again restores the files it personalizes before filling in the names.</div>
+
+<h2 id="differences">10. Mac vs Windows</h2>
+<table><tr><th>Feature</th><th>Mac</th><th>Windows</th></tr>
+<tr><td>Everything not listed below</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Texting the assistant from an iPhone</td><td>Yes</td><td>No</td></tr>
+<tr><td>Word to PDF</td><td>LibreOffice or Microsoft Word</td><td>LibreOffice</td></tr>
+<tr><td>Keeps the computer awake while plugged in</td><td>Automatic</td><td>Set Sleep to "Never" when plugged in (Settings, System, Power)</td></tr>
+<tr><td>Where the brain keeps its files</td><td>your home folder, .hermes</td><td>%LOCALAPPDATA%\hermes</td></tr></table>
+
+<h2 id="safety">11. Built-in safety rules</h2>
+<ul>
+  <li>No email is ever sent until you tap Send and confirm. Calendar events found in emails are only suggestions you approve.</li>
+  <li>Ads Strategist recommends; you make the changes.</li>
+  <li>The Stockbroker only ever uses practice (fake) money.</li>
+  <li>The Career Agent never applies for you, never changes your job title, dates or education, and refuses claims your resume doesn't back.</li>
+  <li>Fantasy Football gives advice only. The Real Estate Analyst never contacts owners.</li>
+  <li>Nothing is deleted unless you ask. Your original documents are never changed.</li>
+  <li>Your keys stay in the <code>.env</code> file on your computer. Never share that file.</li>
+</ul>
+
+<h2 id="help">12. If something goes wrong</h2>
+<table><tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>"Python 3.11, 3.12 or 3.13 is needed"</td><td>Install Python 3.12 from python.org (Windows: tick "Add python.exe to PATH"), then run Setup again.</td></tr>
+<tr><td>"Node.js isn't installed"</td><td>Install the LTS version from nodejs.org, then run Setup again.</td></tr>
+<tr><td>A step failed during install</td><td>Check your internet, then run Setup again - it picks up where it left off and keeps your answers.</td></tr>
+<tr><td>"The brain didn't start" or "The bridge didn't start"</td><td>The window shows the last lines of the log. Most often the OpenAI key is missing or wrong: run Setup again and paste it.</td></tr>
+<tr><td>It doesn't hear "Hey Jarvis"</td><td>Allow microphone access for Terminal (Mac: System Settings, Privacy &amp; Security, Microphone) or for the window (Windows: Settings, Privacy, Microphone). Turn the mic switch on in the dashboard.</td></tr>
+<tr><td>An agent is missing from the dashboard</td><td>It's turned off. Run Setup again and turn it on.</td></tr>
+<tr><td>Resume PDFs aren't made</td><td>Install LibreOffice (libreoffice.org), then restart.</td></tr>
+</table>
+<p class="sub" style="margin-top:28px">Logs are in the kit's <code>logs</code> folder if someone helping you needs them. They can contain personal details, so share them only with someone you trust.</p>
+</div>
+</body>
+</html>

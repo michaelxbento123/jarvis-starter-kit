@@ -1,0 +1,32 @@
+name: jarvis
+version: 0.1.0
+description: >
+  Jarvis personal AI agent toolsets — Gmail, Google Ads reporting, website
+  traffic/orders, autonomous social posting, and Florida wholesaling deal
+  sourcing. See docs/architecture.md and docs/build-spec.md in the project
+  root for the full design.
+provides_tools:
+  - gmail_list_important
+  - gmail_draft_reply
+  - gmail_request_send
+  - gmail_read_message
+  - gmail_request_delete
+  - mailbox_read_message
+  - mailbox_request_delete
+  - ads_pull_report
+  - ads_get_suggestions
+  - website_pull_stats
+  - social_connect_account
+  - social_schedule_post
+  - real_estate_source_deals
+  - real_estate_calculate_deal
+  - real_estate_check_marketing_copy
+  - real_estate_check_compliance
+  - real_estate_skip_trace
+  - jarvis_web_search
+  - jarvis_web_open
+  - jarvis_web_read
+  - jarvis_web_click
+  - jarvis_web_type
+  - jarvis_web_press
+  - jarvis_web_close

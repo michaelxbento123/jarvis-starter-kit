@@ -1,0 +1,12 @@
+YOUR PERSONAL AI ASSISTANT - START HERE
+
+1. Open "SETUP GUIDE.html" (double-click it - it opens in your web browser) and follow it step by step.
+2. In short:
+   - Install Python 3.12 (python.org) and Node.js LTS (nodejs.org).
+   - Get an OpenAI API key (platform.openai.com).
+   - Mac: right-click "Setup (Mac).command" and choose Open.  Windows: double-click "Setup (Windows).bat".
+   - Answer the questions: your name, which agents you want, which features (yes/no), your details, your keys.
+   - Start it with "Start (Mac).command" or "Start (Windows).bat".
+3. Change anything later by running Setup again.
+
+Keep this folder where it is after setup. Never share the .env file that setup creates (it holds your keys).

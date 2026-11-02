@@ -1,0 +1,76 @@
+# Secrets (and any backup copies of them)
+.env
+.env*
+*.env
+!.env.example
+~/.hermes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Node / Electron / Vite
+node_modules/
+dist/
+dist-electron/
+build/
+.vite/
+*.log
+npm-debug.log*
+*.tsbuildinfo
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Local Claude Code permission state
+.claude/
+logs/
+
+# Local voice model files (scripts/setup_kokoro.sh downloads them)
+models/
+
+# Your recorded voice sample + the cloned-voice venv
+voices/
+.venv-voice/
+
+# Files the owner drops in for the specialists to read
+uploads/
+# Team journal written by the Documentor/scheduler (personal records)
+journal/
+# Watchlist + paper trading account
+data/
+# Social studio: drafts, footage cache
+social/
+
+# the owner's personal training material for the Market Analyst (books etc.)
+market_library/
+documents/
+
+# Backup copies made while editing, Finder/FUSE temp files, installers
+*.bak
+*.bak-*
+*.bak*
+.fuse_hidden*
+*.dmg
+
+# Starter Kit: your own choices, keys and data never go into a shared copy
+kit/settings.json
+kit/.pristine.zip
+models/
+data/
+logs/
+documents/

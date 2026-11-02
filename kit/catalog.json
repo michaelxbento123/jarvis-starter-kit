@@ -1,0 +1,142 @@
+{
+  "about": "Every agent and feature in this kit. The setup wizard reads this file to ask yes/no questions; your answers are saved in kit/settings.json. Example values are made up.",
+  "agents": {
+    "jarvis": {
+      "label": "The Assistant (manager)",
+      "always_on": true,
+      "what": "The manager you talk to. Answers your questions itself and hands work to the right agent when it's clearly that agent's expertise.",
+      "needs": ["OPENAI_API_KEY"],
+      "features": {
+        "voice": {"label": "Voice (wake word + spoken replies)", "what": "Say \"Hey Jarvis\" and talk to it; it answers out loud with a free voice.", "default": true},
+        "morning_briefing": {"label": "Morning briefing", "what": "A short spoken/written summary of your day every morning at 8:00.", "default": true},
+        "phone_app": {"label": "Phone app", "what": "Use the dashboard on your phone privately through Tailscale (free).", "default": true},
+        "nightly_backup": {"label": "Nightly code backup", "what": "Saves a backup of the code every night at 3:15am (and to your own private GitHub if you connect it).", "default": true},
+        "team_calendar": {"label": "Team calendar tasks", "what": "Put a task on a date for any agent and it runs on that day.", "default": true}
+      },
+      "personal": {}
+    },
+    "executive_assistant": {
+      "label": "Coordinator (email + calendar)",
+      "what": "Watches your email, flags what matters, drafts replies for your approval, and runs your calendar.",
+      "needs": ["Gmail connection (setup walks you through it)"],
+      "features": {
+        "urgent_email_alerts": {"label": "Spoken alerts for urgent email", "what": "Tells you out loud when something urgent arrives (stays quiet during your quiet hours).", "default": true},
+        "inbox_tidy": {"label": "Hourly inbox tidy", "what": "Sorts your inbox into labels every hour. Never deletes anything.", "default": true},
+        "reply_drafts": {"label": "Reply drafts", "what": "Writes reply drafts in your voice. Nothing is sent until you tap Send and confirm.", "default": true},
+        "calendar": {"label": "Calendar", "what": "Adds events when you ask, suggests events it finds in emails (you approve each), reminds you of birthdays. Apple/iCloud calendar.", "default": true},
+        "game_tickets": {"label": "Cheap game tickets", "what": "Finds sports games near you under a price you choose (SeatGeek).", "default": false},
+        "imessage": {"label": "Text your assistant (Mac only)", "what": "Text it from your iPhone through a separate Apple ID.", "default": false}
+      },
+      "personal": {
+        "priority_people": {"label": "Priority people", "help": "Names or email addresses whose emails always count as important (comma separated).", "example": "Jordan Lee, boss@example.com, Mom", "type": "list"},
+        "my_website": {"label": "Your own website (optional)", "help": "Emails about orders or problems on this site get flagged.", "example": "myshop.example.com", "type": "text"},
+        "home_area": {"label": "Your area", "help": "Used for local events in your briefing.", "example": "Austin, Texas", "type": "text"},
+        "ticket_city": {"label": "City for game tickets", "help": "Only used by the Cheap game tickets feature.", "example": "Austin", "type": "text"},
+        "ticket_teams": {"label": "Teams to watch for tickets", "help": "Comma separated. Only used by Cheap game tickets.", "example": "Austin FC, Texas Longhorns", "type": "list"},
+        "ticket_max_price": {"label": "Most you'd pay per ticket (dollars, fees included)", "help": "", "example": "100", "type": "number"}
+      }
+    },
+    "ads_strategist": {
+      "label": "Ads Strategist (Google Ads)",
+      "what": "Watches your Google Ads accounts, finds wasted spend and tells you exactly what to change. Recommend-only: you make every change.",
+      "needs": ["GOOGLE_ADS_DEVELOPER_TOKEN and the other Google Ads keys"],
+      "features": {
+        "daily_stats": {"label": "Daily numbers", "what": "Refreshes spend, sales and cost per sale every day.", "default": true},
+        "recommendations": {"label": "Recommendations", "what": "Reviews Google's own recommendations honestly and finds wasted spend.", "default": true},
+        "weekly_deep_dive": {"label": "Weekly deep dive", "what": "A detailed report every Friday at 10am.", "default": true},
+        "monthly_owner_reports": {"label": "Monthly owner reports", "what": "A monthly report per business, sent to YOU to review (never to anyone else).", "default": false}
+      },
+      "personal": {
+        "main_business": {"label": "Business in your \"main\" Google Ads account", "help": "Name, then a dash, then what it sells.", "example": "Sunny Candles - hand-poured soy candles", "type": "text"},
+        "brand_business": {"label": "Business in your second (\"brand\") account (optional)", "help": "", "example": "Trail Gear Co - hiking backpacks", "type": "text"},
+        "report_email": {"label": "Email for your reports", "help": "Where report drafts go (only you).", "example": "you@example.com", "type": "text"}
+      }
+    },
+    "social_media_manager": {
+      "label": "Social Media Manager (short videos)",
+      "what": "Makes original short videos for TikTok and YouTube Shorts. Nothing posts without your approval.",
+      "needs": ["OPENAI_API_KEY", "ZERNIO_API_KEY (posting service)", "YouTube/TikTok connection"],
+      "features": {
+        "daily_video_drafts": {"label": "Daily video drafts", "what": "Makes new drafts every morning at 6:00 for open posting times.", "default": true},
+        "auto_posting": {"label": "Post approved videos on schedule", "what": "Approved videos go out at your posting times.", "default": true},
+        "video_stats": {"label": "Video stats", "what": "Tracks views and followers.", "default": true},
+        "growth_report": {"label": "Growth research", "what": "Ranks the best video topics daily and writes a growth report on Mondays.", "default": true}
+      },
+      "personal": {
+        "page_name": {"label": "Your page's name", "help": "", "example": "Quick Science Facts", "type": "text"},
+        "tiktok_handle": {"label": "TikTok handle (without @)", "help": "", "example": "quicksciencefacts", "type": "text"},
+        "goal_followers": {"label": "Monthly follower goal", "help": "", "example": "10000", "type": "number"},
+        "goal_views": {"label": "Monthly view goal", "help": "", "example": "100000", "type": "number"}
+      }
+    },
+    "real_estate_analyst": {
+      "label": "Real Estate Analyst",
+      "what": "Hunts off-market income properties, ranks your leads, checks flood zones and runs the deal math. Never contacts owners.",
+      "needs": ["Property hunting currently supports Florida county tax rolls only"],
+      "features": {
+        "property_hunt": {"label": "Morning property hunt (Florida)", "what": "Searches county tax rolls every morning at 6:30 and adds finds to your lead tracker.", "default": true},
+        "lead_checks": {"label": "Lead checks", "what": "Re-ranks leads hourly and checks flood zones and for-sale listings daily.", "default": true},
+        "owner_lookups": {"label": "Owner lookups", "what": "Up to 3 owner contact lookups a day (needs a skip-tracing key).", "default": false},
+        "deal_math": {"label": "Deal math", "what": "NOI, cap rate, DSCR and cash-on-cash for any property.", "default": true}
+      },
+      "personal": {
+        "counties": {"label": "Florida counties to search", "help": "Comma separated.", "example": "Orange, Seminole", "type": "list"}
+      }
+    },
+    "swing_trader": {
+      "label": "Stockbroker (practice money only)",
+      "what": "Growth/swing trading in a PRACTICE account with fake money. No real money is ever connected.",
+      "needs": ["OPENAI_API_KEY"],
+      "features": {
+        "trading_sessions": {"label": "Trading sessions", "what": "Looks for trades every 30 minutes while the market is open.", "default": true},
+        "price_watch": {"label": "Price watch", "what": "Checks stops, targets and waiting orders every minute (free, no AI).", "default": true},
+        "market_study": {"label": "After-market study", "what": "Reviews the day at 4:30pm on weekdays.", "default": true},
+        "book_study": {"label": "Book study", "what": "Reads trading books you add to its library.", "default": true}
+      },
+      "personal": {
+        "start_money": {"label": "Practice money to start (dollars)", "help": "", "example": "100", "type": "number"},
+        "monthly_add": {"label": "Practice money added each month (dollars)", "help": "", "example": "100", "type": "number"}
+      }
+    },
+    "documentor": {
+      "label": "Documenter",
+      "what": "Your documents (convert, combine, fill, sign) plus the team's history, open items and weekly summary.",
+      "needs": [],
+      "features": {
+        "document_tools": {"label": "Document tools", "what": "Convert, combine, split and fill documents. Your originals are never changed.", "default": true},
+        "daily_journal": {"label": "Nightly journal", "what": "Writes what the team did every night at 11:55pm.", "default": true},
+        "weekly_summary": {"label": "Weekly summary", "what": "Sundays at 6:00pm.", "default": true}
+      },
+      "personal": {}
+    },
+    "career_agent": {
+      "label": "Career Agent (jobs)",
+      "what": "Finds jobs, checks how well you fit, tailors a copy of your resume and writes cover letters. Never applies for you and never invents experience.",
+      "needs": ["OPENAI_API_KEY", "LinkedIn sign-in (you sign in yourself, read-only)", "Your resume as a Word file"],
+      "features": {
+        "job_search": {"label": "Morning job search", "what": "Searches LinkedIn every morning at 7:15.", "default": true},
+        "fit_checks": {"label": "Fit checks", "what": "Rates each job against your real resume: what you meet, partly meet, and what's missing.", "default": true},
+        "tailored_resumes": {"label": "Tailored resumes", "what": "A one-page copy of your resume tailored to each job (true facts only).", "default": true},
+        "cover_letters": {"label": "Cover letters", "what": "An honest one-page letter per job, checked claim by claim against your resume.", "default": true}
+      },
+      "personal": {
+        "protected_title": {"label": "Your current job title exactly as on your resume", "help": "It is never changed on any tailored resume.", "example": "Marketing Coordinator - Acme Corp", "type": "text"},
+        "job_searches": {"label": "Jobs to search for", "help": "Comma separated.", "example": "marketing manager, content strategist", "type": "list"},
+        "job_locations": {"label": "Where (Remote and/or a city)", "help": "Comma separated.", "example": "Remote, Austin, Texas", "type": "list"}
+      }
+    },
+    "fantasy_football": {
+      "label": "Fantasy Football (advice only)",
+      "what": "Advice for your Yahoo fantasy football team. It never makes moves.",
+      "needs": ["Yahoo sign-in (you sign in yourself)"],
+      "features": {
+        "weekly_checks": {"label": "Weekly checks", "what": "Waivers Tuesday, free agents Wednesday, lineup Thursday, final check Sunday.", "default": true},
+        "live_scores": {"label": "Live scores on game days", "what": "Keeps your matchup score fresh during games.", "default": true}
+      },
+      "personal": {
+        "league_name": {"label": "Your Yahoo league name", "help": "", "example": "Sunday Funday League", "type": "text"},
+        "team_name": {"label": "Your team name", "help": "", "example": "The Blitz", "type": "text"}
+      }
+    }
+  }
+}
